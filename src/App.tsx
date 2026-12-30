@@ -349,7 +349,6 @@ export default function App() {
           <DashboardPage
             builderName={preferences.builderName}
             audits={audits}
-            activity={activity}
             onNavigate={navigate}
             onTryExample={handleTryExample}
             onQuickAudit={handleQuickAudit}

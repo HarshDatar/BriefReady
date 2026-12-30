@@ -4,7 +4,6 @@ import {
   ArrowRight,
   CheckCircle2,
   CheckSquare,
-  Clock,
   FilePlus2,
   FileText,
   HelpCircle,
@@ -13,13 +12,12 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { CORE_CHECKLIST_CATEGORIES, SAMPLE_REQUESTS } from '../../services/auditService';
-import { ActivityEntry, AppRoute, AuditRecord, BackendCategory } from '../../types/app';
+import { AppRoute, AuditRecord, BackendCategory } from '../../types/app';
 import { AuditStatus } from '../../types/brief';
 
 interface DashboardPageProps {
   builderName: string;
   audits: AuditRecord[];
-  activity: ActivityEntry[];
   onNavigate: (route: AppRoute) => void;
   onTryExample: () => void;
   onQuickAudit: (projectName: string, rawRequest: string) => void;
@@ -58,7 +56,6 @@ function getProjectStats(audit: AuditRecord) {
 export function DashboardPage({
   builderName,
   audits,
-  activity,
   onNavigate,
   onTryExample,
   onQuickAudit,
@@ -438,11 +435,10 @@ export function DashboardPage({
         </div>
       )}
 
-      {/* Row 4: Recent Projects Cards & Activity Feed */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-8 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-white">Recent projects</h2>
+      {/* Row 4: Recent Projects Cards */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-white">Recent projects</h2>
             <button
               type="button"
               onClick={() => onNavigate('/history')}
@@ -535,45 +531,6 @@ export function DashboardPage({
               })}
             </div>
           )}
-        </div>
-
-        {/* Right Rail: Recent Activity */}
-        <div className="ppt-glass-card lg:col-span-4 rounded-2xl p-6">
-          <div className="flex items-center gap-2 pb-4 border-b border-white/15">
-            <Clock className="h-4 w-4 text-[#7CF5FF]" aria-hidden="true" />
-            <h2 className="text-sm font-semibold text-white">Recent activity</h2>
-          </div>
-
-          {activity.length === 0 ? (
-            <p className="py-8 text-xs text-[#9AA6D3]">No activity recorded yet.</p>
-          ) : (
-            <ul className="mt-3 space-y-3.5">
-              {activity.slice(0, 6).map((entry) => (
-                <li key={entry.id} className="relative pl-4 border-l border-white/18">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full bg-gradient-to-br from-[#7CF5FF] to-[#A5B4FC]"
-                  />
-                  <p className="text-xs font-medium text-white">{entry.action}</p>
-                  <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-[#9AA6D3]">
-                    {entry.auditId && audits.some((a) => a.id === entry.auditId) ? (
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(`/results/${entry.auditId!}`)}
-                        className="truncate text-[#7CF5FF] hover:underline cursor-pointer text-left"
-                      >
-                        {entry.projectTitle}
-                      </button>
-                    ) : (
-                      <span className="truncate">{entry.projectTitle}</span>
-                    )}
-                    <span className="tabular-nums shrink-0">{formatShortDate(entry.timestamp)}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
       </div>
 
       {/* Row 5: One-Click Round 2 Demo Scenarios */}
