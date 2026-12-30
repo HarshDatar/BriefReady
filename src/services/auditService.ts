@@ -391,23 +391,45 @@ export async function runBackendAudit(params: {
     }));
   }
 
-  const res = await fetch('/api/audit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  let res: Response;
+  try {
+    res = await fetch('/api/audit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error('Could not reach the audit API. Check your connection and try again.');
+  }
 
-  const data = (await res.json().catch(() => null)) as
-    | (AuditApiResponse & { error?: string })
-    | { error?: string }
-    | null;
+  const rawText = await res.text().catch(() => '');
+  let data: (AuditApiResponse & { error?: string }) | { error?: string } | null = null;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText) as (AuditApiResponse & { error?: string }) | { error?: string };
+    } catch {
+      data = null;
+    }
+  }
 
   if (!res.ok) {
-    throw new Error(
-      data && 'error' in data && data.error
-        ? data.error
-        : 'Unable to complete the audit right now. Please try again.'
-    );
+    if (data && 'error' in data && data.error) {
+      throw new Error(data.error);
+    }
+    if (res.status === 404 || res.status === 405) {
+      throw new Error(
+        `Audit API returned HTTP ${res.status}. The /api/audit route is not deployed on this host yet—sync your latest repo changes and redeploy.`
+      );
+    }
+    if (res.status === 504) {
+      throw new Error('Audit API timed out (HTTP 504). Please try again in a moment.');
+    }
+    if (res.status >= 500) {
+      throw new Error(
+        `Audit API returned HTTP ${res.status}. Check your GEMINI_API_KEY environment variable and server logs, then try again.`
+      );
+    }
+    throw new Error(`Audit API returned HTTP ${res.status}. Please try again.`);
   }
 
   if (!data || !('items' in data) || !Array.isArray(data.items)) {
