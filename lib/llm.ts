@@ -19,25 +19,34 @@ export async function extract(request: string, reply = "") {
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not configured.");
   }
+  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
   const ai = new GoogleGenAI({ apiKey });
   const safeRequest = escapeDataTags(request);
   const safeReply = escapeDataTags(reply);
   for (let attempt = 1; ; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30_000);
     try {
-      const res = await ai.interactions.create({
-        model: process.env.GEMINI_MODEL || "gemini-helium",
-        system_instruction: SYSTEM,
-        input: `<request>\n${safeRequest}\n</request>\n<reply>\n${safeReply}\n</reply>`,
-        response_format: {
-          type: "text",
-          mime_type: "application/json",
-          schema: z.toJSONSchema(LLMOutput),
+      const res = await ai.interactions.create(
+        {
+          model,
+          system_instruction: SYSTEM,
+          input: `<request>\n${safeRequest}\n</request>\n<reply>\n${safeReply}\n</reply>`,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: z.toJSONSchema(LLMOutput),
+          },
+          ...(model === "gemini-helium" ? { generation_config: { thinking_level: "minimal" } } : {}),
+          store: false,
         },
-        store: false,
-      });
+        { signal: controller.signal }
+      );
       return LLMOutput.parse(JSON.parse(res.output_text ?? ""));
     } catch (err) {
       if (attempt === 2) throw err; // validate and retry once
+    } finally {
+      clearTimeout(timer);
     }
   }
 }
