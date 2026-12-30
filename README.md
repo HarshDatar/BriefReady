@@ -61,7 +61,7 @@ Freelancers and agencies regularly lose time to vague client messages like *"bui
 Copy `.env.example` to `.env` for local development:
 
 ```env
-GEMINI_API_KEY="your_ai_studio_api_key"
+GEMINI_API_KEY="your_api_key"
 GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
