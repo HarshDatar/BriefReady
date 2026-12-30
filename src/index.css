@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #060322;
+  --color-surface: #120d4a;
+  --color-surface-elevated: #1b1368;
+  --color-accent: #38e4f5;
+  --color-cobalt: #3527d8;
+  --color-ink: #f2f5ff;
+  --color-ink-secondary: #bcc6e8;
+  --color-ink-muted: #8b96c4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #060322;
+    color: #f2f5ff;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+    background-color: #060322;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Orbitron", system-ui, sans-serif;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: #38e4f5;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38e4f5;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature rainbow fluted prism glass backdrop (warm amber left -> royal violet -> electric turquoise right -> cobalt bottom) */
+.ppt-cover-backdrop {
+  position: relative;
+  background-color: #080620;
+  background-image:
+    radial-gradient(ellipse 52% 84% at 4% 66%, rgba(232, 152, 92, 0.78), rgba(214, 128, 76, 0.24) 44%, transparent 72%),
+    radial-gradient(ellipse 46% 90% at 28% 22%, rgba(98, 56, 232, 0.82), rgba(52, 34, 182, 0.34) 54%, transparent 78%),
+    radial-gradient(ellipse 54% 94% at 94% 16%, rgba(30, 224, 236, 0.86), rgba(14, 146, 212, 0.5) 44%, transparent 74%),
+    radial-gradient(ellipse 56% 74% at 84% 84%, rgba(32, 82, 238, 0.78), rgba(22, 28, 134, 0.3) 56%, transparent 80%),
+    radial-gradient(ellipse 38% 58% at 54% 58%, rgba(164, 72, 218, 0.36), transparent 72%),
+    linear-gradient(125deg, #1a1236 0%, #1d1546 36%, #0f123a 66%, #071e3e 100%);
+  background-attachment: fixed;
+}
+
+/* Vertical fluted glass panels echoing the exact PPT cover architecture */
+.ppt-fluted-panels {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.085) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    rgba(0, 0, 0, 0.14) 52px,
+    rgba(255, 255, 255, 0.06) 104px,
+    rgba(0, 0, 0, 0.09) 156px,
+    rgba(255, 255, 255, 0.08) 157px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Subtle organic film grain like the pitch deck slides */
+.ppt-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Deep royal-indigo fallback backdrop */
+.ppt-slide-bg {
+  background-color: #060322;
+  background-image:
+    radial-gradient(ellipse 58% 48% at 14% 26%, rgba(28, 134, 214, 0.24), transparent 64%),
+    radial-gradient(ellipse 54% 52% at 88% 18%, rgba(49, 32, 198, 0.34), transparent 66%),
+    radial-gradient(ellipse 46% 42% at 52% 84%, rgba(16, 152, 186, 0.16), transparent 65%),
+    linear-gradient(180deg, #060322 0%, #090533 50%, #060322 100%);
+}
+
+/* Frosted glass surfaces tuned for crisp legibility over the rainbow prism */
+.ppt-frame {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 26, 52, 0.48) 0%,
+    rgba(16, 16, 40, 0.42) 52%,
+    rgba(12, 24, 52, 0.46) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 34px 90px -20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.ppt-glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(16, 13, 52, 0.64) 0%,
+    rgba(10, 9, 38, 0.62) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 50px -24px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.ppt-glass-card-strong {
+  background: linear-gradient(
+    138deg,
+    rgba(42, 28, 128, 0.68) 0%,
+    rgba(20, 18, 76, 0.66) 52%,
+    rgba(10, 38, 78, 0.68) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 24px 64px -20px rgba(10, 12, 46, 0.62);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.ppt-glass-hover {
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ppt-glass-hover:hover {
+  border-color: rgba(124, 245, 255, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 24px 64px -22px rgba(24, 180, 214, 0.32);
+  transform: translateY(-1px);
+}
+
+/* Specular glossy text treatments */
+.text-glossy {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f6f9ff 34%,
+    #c6dcff 62%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(125, 211, 252, 0.26));
+}
+
+.text-glossy-hero {
+  background-image: linear-gradient(
+    165deg,
+    #ffffff 0%,
+    #ffffff 28%,
+    #d4ecff 50%,
+    #ffffff 64%,
+    #9ce8ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 28px rgba(56, 228, 245, 0.3));
+}
+
+.text-glossy-cyan {
+  background-image: linear-gradient(
+    180deg,
+    #e6ffff 0%,
+    #74f2ff 45%,
+    #25b8d4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(38, 214, 232, 0.26));
+}
+
+.glossy-cta {
+  background-image: linear-gradient(180deg, #7cf5ff 0%, #31d5ec 52%, #18a9cb 100%);
+  color: #050821;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 12px 32px -8px rgba(38, 214, 232, 0.52);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glossy-cta:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

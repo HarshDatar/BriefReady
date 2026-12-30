@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Turning messy client requests into verified project briefs with deterministic quote checks, provenance-tracked editing, and a delta-aware clarification loop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
